@@ -94,3 +94,68 @@ ORDER By name;
 SELECT * 
 FROM javase_8th.author
 ORDER By name DESC;
+
+SELECT COUNT( *) FROM javase_8th.author;
+
+SELECT SUM(qty) FROM javase_8th.item;
+
+SELECT DISTINCT(category) FROM javase_8th.book;
+
+SELECT category,count(*) FROM javase_8th.book
+GROUP BY category;
+
+SELECT publisher_id,COUNT(*) FROM javase_8th.book
+GROUP BY publisher_id;
+
+SELECT publisher_id,COUNT(*) FROM javase_8th.book
+GROUP BY publisher_id
+HAVING COUNT(*)>=2;
+
+SELECT * 
+FROM book WHERE category LIKE '%Java%';
+
+SELECT * 
+FROM book WHERE title LIKE '%The%';
+
+//inner join 
+SELECT book.*,publisher.*
+FROM book 
+INNER JOIN publisher
+ON book.publisher_id = publisher.id; 
+
+SELECT book.title,book_author.author_id
+FROM book
+INNER JOIN book_author
+ON book.id = book_author.book_id
+
+
+SELECT book.title,author.name
+FROM book
+INNER JOIN book_author
+ON book.id = book_author.book_id
+INNER JOIN author
+ON book_author.author_id =author.id
+
+SELECT book.title,author.name
+FROM book
+CROSS JOIN book_author
+CROSS JOIN author
+ON ( book_author.author_id =author.id AND book.id = book_author.book_id)
+
+SELECT book.title,author.name
+FROM book,book_author,author
+WHERE ( book_author.author_id =author.id AND book.id = book_author.book_id)
+
+SELECT * 
+FROM javase_8th.publisher
+LEFT JOIN book
+ON book.publisher_id = publisher.id
+
+SELECT * 
+FROM javase_8th.book
+RIGHT JOIN publisher
+ON book.publisher_id = publisher.id
+
+SELECT id,title FROM Book
+UNION
+SELECT id,name from author;
