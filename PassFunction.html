@@ -1,0 +1,17 @@
+<html>
+   
+    <script>
+        function acceptFn(fn)
+        {
+            console.log('before executing function ',fn.name);
+            fn();
+        }     
+        function hello()
+        {
+            console.log('Hello');
+        }
+        //acceptFn(hello);
+        let fn= hello();
+        fn();
+    </script>
+</html>

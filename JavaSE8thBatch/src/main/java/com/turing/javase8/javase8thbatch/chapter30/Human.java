@@ -9,7 +9,7 @@ package com.turing.javase8.javase8thbatch.chapter30;
  * @author macbook
  */
 public class Human {
-    private String name;
+    public String name;
     public int age;
     public Human(String name,int age)
     {
@@ -20,4 +20,10 @@ public class Human {
     {
         System.out.println("Name "+this.name+" Age "+this.age);
     }
+
+    @Override
+    public String toString() {
+        return "Human{" + "name=" + name + ", age=" + age + '}';
+    }
+    
 }
