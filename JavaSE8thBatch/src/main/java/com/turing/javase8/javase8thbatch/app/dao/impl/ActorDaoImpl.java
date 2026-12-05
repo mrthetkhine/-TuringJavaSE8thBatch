@@ -9,8 +9,11 @@ import com.turing.javase8.javase8thbatch.app.dao.Dao;
 import com.turing.javase8.javase8thbatch.app.dao.model.Actor;
 import com.turing.javase8.javase8thbatch.app.dao.model.Movie;
 import com.turing.javase8.javase8thbatch.db.CrudDemo;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -37,7 +40,8 @@ public class ActorDaoImpl implements ActorDao{
                 Long id = resultSet.getLong("id");
                 String name= resultSet.getString("name");
                 String gender = resultSet.getString("gender");
-                Date birthday = resultSet.getDate("birthday");
+                LocalDate birthday = resultSet.getObject("birthday", LocalDate.class);
+                
                 actors.add(new Actor(id,name,gender,birthday));
             }
             resultSet.close();
@@ -47,6 +51,72 @@ public class ActorDaoImpl implements ActorDao{
             Logger.getLogger(CrudDemo.class.getName()).log(Level.SEVERE, null, ex);
         }
         return actors;
+    }
+
+    @Override
+    public void addActor(Actor actor) {
+        try {
+            String sql = "INSERT  INTO actor(name,gender,birthday) "
+                    + "VALUES (?,?,?)";
+            
+            Connection con = Dao.getSingelton().getConnection();
+            PreparedStatement stat = con.prepareStatement(sql);
+            stat.setString(1, actor.name());
+            stat.setString(2, actor.gender());
+            
+            
+            stat.setObject(3, actor.birthday());
+            int row = stat.executeUpdate();
+            
+            System.out.println("Row updated "+row);
+            stat.close();
+   
+        } catch (Exception ex) {
+            Logger.getLogger(CrudDemo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    @Override
+    public void deleteActorById(Long id) {
+        try {
+            String sql = "DELETE FROM Actor "
+                    + " WHERE id=?";
+            
+            Connection con = Dao.getSingelton().getConnection();
+            PreparedStatement stat = con.prepareStatement(sql);
+            
+            stat.setLong(1, id);
+            int row = stat.executeUpdate();
+            
+            System.out.println("Row deleted "+row);
+            stat.close();
+   
+        } catch (Exception ex) {
+            Logger.getLogger(CrudDemo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    @Override
+    public void updateActor(Actor actor) {
+        try {
+            String sql = "UPDATE  actor "
+                    + "SET name=?,gender=?,birthday=? "
+                    + " WHERE id=?";
+            
+            Connection con = Dao.getSingelton().getConnection();
+            PreparedStatement stat = con.prepareStatement(sql);
+            stat.setString(1, actor.name());
+            stat.setString(2, actor.gender());
+            stat.setObject(3, actor.birthday());
+            stat.setLong(4, actor.id());
+            int row = stat.executeUpdate();
+            
+            System.out.println("Row updated "+row);
+            stat.close();
+   
+        } catch (Exception ex) {
+            Logger.getLogger(CrudDemo.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
     
 }

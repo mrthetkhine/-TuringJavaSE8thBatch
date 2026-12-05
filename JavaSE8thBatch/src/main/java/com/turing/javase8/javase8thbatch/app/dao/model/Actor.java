@@ -4,12 +4,13 @@
  */
 package com.turing.javase8.javase8thbatch.app.dao.model;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 /**
  *
  * @author macbook
  */
-public record Actor(Long id,String name,String gender,Date birthday) {
+public record Actor(Long id,String name,String gender,LocalDate birthday) {
 
 }

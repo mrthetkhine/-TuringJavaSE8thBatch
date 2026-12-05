@@ -13,4 +13,7 @@ import java.util.List;
  */
 public interface ActorService {
      List<Actor> getAllActor();
+     void addActor(Actor actor);
+     void deleteActorById(Long id);
+     void updateActor(Actor actor);
 }

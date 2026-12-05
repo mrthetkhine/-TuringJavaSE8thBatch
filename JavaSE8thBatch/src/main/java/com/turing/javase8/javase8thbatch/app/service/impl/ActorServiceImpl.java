@@ -21,5 +21,20 @@ public class ActorServiceImpl implements ActorService{
     public List<Actor> getAllActor() {
         return this.actorDao.getAllActor();
     }
+
+    @Override
+    public void addActor(Actor actor) {
+        this.actorDao.addActor(actor);
+    }
+
+    @Override
+    public void deleteActorById(Long id) {
+        this.actorDao.deleteActorById(id);
+    }
+
+    @Override
+    public void updateActor(Actor actor) {
+        this.actorDao.updateActor(actor);
+    }
     
 }

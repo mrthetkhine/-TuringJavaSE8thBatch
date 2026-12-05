@@ -6,8 +6,16 @@ package com.turing.javase8.javase8thbatch.app.ui;
 
 import com.github.lgooddatepicker.components.DatePicker;
 import com.github.lgooddatepicker.components.DatePickerSettings;
+import com.turing.javase8.javase8thbatch.app.dao.model.Actor;
+import com.turing.javase8.javase8thbatch.app.dao.model.Movie;
+import com.turing.javase8.javase8thbatch.app.service.ActorService;
+import com.turing.javase8.javase8thbatch.app.service.impl.ActorServiceImpl;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -16,14 +24,35 @@ import java.time.format.DateTimeFormatter;
 public class ActorSetup extends javax.swing.JFrame {
     DatePicker datePicker;
     LocalDate selectedDate;
+    ActorService actorService = new ActorServiceImpl();
+    Long editId ;
     /**
      * Creates new form ActorSetup
      */
     public ActorSetup() {
         initComponents();
         this.setupDatePicker();
+        
+        this.loadAllActors();
     }
 
+    void loadAllActors()
+    {
+        DefaultTableModel model = (DefaultTableModel)this.tblActor.getModel();
+        model.setRowCount(0);
+        List<Actor> actors = this.actorService.getAllActor();
+        
+        for(Actor actor: actors)
+        {
+            Object[]row = new Object[4];
+            row[0]= actor.id();
+            row[1]= actor.name();
+            row[2]= actor.gender();
+            row[3] = actor.birthday();
+            
+            model.addRow(row);
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -40,8 +69,12 @@ public class ActorSetup extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         txtDob = new javax.swing.JTextField();
         btnOpenDatePicker = new javax.swing.JButton();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblActor = new javax.swing.JTable();
+        btnAdd = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
 
         jLabel1.setText("Name");
 
@@ -58,28 +91,80 @@ public class ActorSetup extends javax.swing.JFrame {
             }
         });
 
+        tblActor.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Id", "Name", "Gender", "Birthday"
+            }
+        ));
+        jScrollPane1.setViewportView(tblActor);
+
+        btnAdd.setText("Add");
+        btnAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddActionPerformed(evt);
+            }
+        });
+
+        btnDelete.setText("Delete");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateActionPerformed(evt);
+            }
+        });
+
+        btnEdit.setText("Edit");
+        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(23, 23, 23)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 748, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnDelete)
+                            .addComponent(btnEdit)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 149, Short.MAX_VALUE))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txtName)
+                                    .addComponent(cboGender, 0, 263, Short.MAX_VALUE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnAdd)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnUpdate)
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addComponent(txtDob, javax.swing.GroupLayout.DEFAULT_SIZE, 261, Short.MAX_VALUE))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDob, javax.swing.GroupLayout.DEFAULT_SIZE, 261, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 149, Short.MAX_VALUE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtName)
-                            .addComponent(cboGender, 0, 263, Short.MAX_VALUE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnOpenDatePicker)
-                .addContainerGap(156, Short.MAX_VALUE))
+                        .addComponent(btnOpenDatePicker)))
+                .addContainerGap(93, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -97,7 +182,18 @@ public class ActorSetup extends javax.swing.JFrame {
                     .addComponent(jLabel3)
                     .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnOpenDatePicker))
-                .addContainerGap(418, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAdd)
+                    .addComponent(btnUpdate))
+                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 502, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnDelete)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEdit)))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         pack();
@@ -123,6 +219,94 @@ public class ActorSetup extends javax.swing.JFrame {
         this.txtDob.setText(formattedDate);
     }//GEN-LAST:event_btnOpenDatePickerActionPerformed
 
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        // TODO add your handling code here:
+        this.addActor();
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // TODO add your handling code here:
+         int row = this.tblActor.getSelectedRow();
+        if(row ==-1)
+        {
+            JOptionPane.showMessageDialog(null,  "Please select a row");
+        }
+        else
+        {
+            if(JOptionPane.showConfirmDialog(null, "Are you sure you want to delete", "Delete", JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION)
+            {
+                Long id =(Long) this.tblActor.getModel().getValueAt(row, 0);
+                this.actorService.deleteActorById(id);
+                
+                this.loadAllActors();
+            }
+            
+            
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        // TODO add your handling code here:
+        Long id = this.editId;
+        String name = this.txtName.getText();
+        String gender = this.cboGender.getSelectedItem().toString();
+        String dateStr = this.txtDob.getText();
+        
+        LocalDate birthday = Util.toDate(dateStr);
+        Actor actor = new Actor(id,name,gender,birthday);
+        
+        this.actorService.updateActor(actor);
+        this.loadAllActors();
+        
+        this.clearUi();
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        // TODO add your handling code here:
+        int row = this.tblActor.getSelectedRow();
+        if(row ==-1)
+        {
+            JOptionPane.showMessageDialog(null,  "Please select a row");
+        }
+        else
+        {
+            Long id =(Long) this.tblActor.getModel().getValueAt(row, 0);
+            this.editId = id;
+            String name = (String)this.tblActor.getModel().getValueAt(row, 1);
+            String gender =(String)this.tblActor.getModel().getValueAt(row, 2);
+            LocalDate birthday = (LocalDate)this.tblActor.getModel().getValueAt(row, 3);
+            
+            
+            String formattedDate = Util.dateToString(birthday);
+           
+            
+            this.txtName.setText(name);
+            this.cboGender.setSelectedItem(gender);
+            this.txtDob.setText(formattedDate);
+        }
+    }//GEN-LAST:event_btnEditActionPerformed
+    void addActor()
+    {
+        String name = this.txtName.getText();
+        String gender = this.cboGender.getSelectedItem().toString();
+        String dateString = this.txtDob.getText();
+        
+        
+        LocalDate birthday = Util.toDate(dateString);
+        
+        Actor actor = new Actor(0L,name,gender,birthday);
+        this.actorService.addActor(actor);
+        this.loadAllActors();
+        
+        this.clearUi();
+        
+    }
+    void clearUi()
+    {
+        this.txtName.setText("");
+        this.cboGender.setSelectedIndex(0);
+        this.txtDob.setText("");
+    }
     /**
      * @param args the command line arguments
      */
@@ -159,11 +343,17 @@ public class ActorSetup extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnOpenDatePicker;
+    private javax.swing.JButton btnUpdate;
     private javax.swing.JComboBox<String> cboGender;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tblActor;
     private javax.swing.JTextField txtDob;
     private javax.swing.JTextField txtName;
     // End of variables declaration//GEN-END:variables
